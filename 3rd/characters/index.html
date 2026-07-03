@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人物介绍 · 归墟七章</title>
+<style>
+@font-face { font-family: 'Crimson Pro'; src: url('./_shared/fonts/CrimsonPro-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Crimson Pro'; src: url('./_shared/fonts/CrimsonPro-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Lora'; src: url('./_shared/fonts/Lora-Regular.ttf'); font-weight: 400; }
+
+:root {
+  --bg: #0c0c0c; --bg2: #161616; --ink: #d4c8a8;
+  --muted: #7a7260; --rule: #2e2a22;
+  --accent: #c9a84c; --accent2: #8b4a3a; --sea: #3a6a7a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: 'Lora','Noto Serif SC',serif;
+  font-size: 16px; line-height: 1.9; padding: 2rem 1rem;
+}
+.back-link {
+  display: inline-block; color: var(--muted); text-decoration: none;
+  font-size: 0.72rem; letter-spacing: 0.06em; margin-bottom: 2rem;
+  border: 1px solid var(--rule); padding: 0.3rem 0.8rem; border-radius: 3px;
+  transition: all 0.2s;
+}
+.back-link:hover { border-color: var(--muted); color: var(--ink); }
+.container { max-width: 720px; margin: 0 auto; }
+h1 { font-family: 'Crimson Pro',serif; font-size: 1.8rem; font-weight: 400; letter-spacing: 0.1em; color: var(--sea); margin-bottom: 0.5rem; }
+.subtitle { font-size: 0.8rem; color: var(--muted); margin-bottom: 2.5rem; }
+
+.char-card {
+  background: var(--bg2); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 1.5rem; margin-bottom: 1.5rem;
+}
+.char-card .name {
+  font-family: 'Crimson Pro',serif; font-size: 1.2rem; color: var(--accent);
+  letter-spacing: 0.06em; margin-bottom: 0.3rem;
+}
+.char-card .alias { font-size: 0.7rem; color: var(--muted); margin-bottom: 0.8rem; }
+.char-card .tags { margin-bottom: 0.8rem; }
+.char-card .tag {
+  display: inline-block; font-size: 0.6rem; padding: 0.1rem 0.4rem;
+  border: 1px solid var(--rule); border-radius: 3px; color: var(--muted); margin-right: 0.3rem;
+}
+.char-card .fields { display: grid; grid-template-columns: 60px 1fr; gap: 0.3rem 0.8rem; font-size: 0.78rem; }
+.char-card .fields .label { color: var(--muted); }
+.char-card .desc { margin-top: 1rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 0.8rem; line-height: 1.9; }
+
+h2 {
+  font-family: 'Crimson Pro',serif; font-size: 1rem; color: var(--sea);
+  letter-spacing: 0.06em; margin: 2.5rem 0 1rem;
+  border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem;
+}
+footer { text-align: center; margin-top: 3rem; font-size: 0.65rem; color: var(--muted); }
+@media (max-width: 600px) { body { font-size: 14px; } .char-card { padding: 1rem; } }
+</style>
+</head>
+<body>
+<div class="container">
+<a class="back-link" href="../index.html">← 返回主页</a>
+<h1>人物介绍</h1>
+<div class="subtitle">归墟七章 · 修订版</div>
+
+<h2>核心人物</h2>
+
+<div class="char-card" id="char-承运">
+<div class="name">陆承运</div>
+<div class="alias">家主 · 被害者（第一起）</div>
+<div class="tags"><span class="tag">家主</span><span class="tag">篡位者</span></div>
+<div class="fields">
+<span class="label">年龄</span><span class="value">六十岁</span>
+<span class="label">身份</span><span class="value">陆家船运掌舵人。二十余年前谋害亲兄陆承业一家，篡夺家业。</span>
+<span class="label">特征</span><span class="value">右手拇指戴墨玉扳指——从兄长尸身上取下的遗物，从不离身。</span>
+</div>
+<div class="desc">陆承运一生只有一件真正的恐惧：怕人知道他手上的扳指是怎么来的。腊月初三傍晚，他被发现悬梁于书房——但这并非自杀。</div>
+</div>
+
+<div class="char-card" id="char-蕙锦">
+<div class="name">陆蕙锦</div>
+<div class="alias">核心人物 · 复仇策划者</div>
+<div class="tags"><span class="tag">策划者</span><span class="tag">表面温顺</span></div>
+<div class="fields">
+<span class="label">年龄</span><span class="value">三十一岁</span>
+<span class="label">身份</span><span class="value">名义上是陆承运的次女，嫁入赵家。真实身份是陆承业遗孤，被顾婉卿以亲生女儿身份带入陆家。</span>
+<span class="label">性格</span><span class="value">极致隐忍与精密算计。从不亲手杀人——只铺轨道，让火车自己开下去。</span>
+</div>
+<div class="desc">她的生父陆承业被陆承运勾结赵家谋害。母亲顾婉卿在病榻上留下遗言："报仇。除渊泽外，一个不留。"她在赵家隐忍十五年，等一场暴风雪把所有人锁在同一座岛上。</div>
+</div>
+
+<div class="char-card" id="char-守正">
+<div class="name">陈守正</div>
+<div class="alias">管家 · 执行者</div>
+<div class="tags"><span class="tag">执行者</span><span class="tag">共谋</span></div>
+<div class="fields">
+<span class="label">年龄</span><span class="value">三十四岁</span>
+<span class="label">身份</span><span class="value">陆家管家，老管家陈福之子。熟悉岛上每一扇门、每一把锁。</span>
+<span class="label">能力</span><span class="value">锁具改装、草药调配、现场伪装、足迹伪造。</span>
+</div>
+<div class="desc">陈福当年暗中洞察了陆承运谋害兄长的真相，将此作为遗命传给儿子。陈守正继承的不仅是管家的钥匙——还有一场跨越两代人的复仇。他是全部杀戮的执行者。</div>
+</div>
+
+<div class="char-card" id="char-渊泽">
+<div class="name">陆渊泽</div>
+<div class="alias">读者之眼 · 十六岁</div>
+<div class="tags"><span class="tag">视角人物</span><span class="tag">幸存（第七起后）</span></div>
+<div class="fields">
+<span class="label">年龄</span><span class="value">十六岁</span>
+<span class="label">身份</span><span class="value">陆承运幼子，顾婉卿所出。蕙锦的同母弟弟。</span>
+<span class="label">性格</span><span class="value">天真、善于观察但缺乏经验。擅长从书本知识推理，但总差一步到真相。</span>
+</div>
+<div class="desc">他是读者在故事中的化身——他看到的，读者看到；他推理到的，读者推理到。顾婉卿遗言中特别豁免了他。第七起事件中，他在冰冷海水中领悟了一切："她赢了。"</div>
+</div>
+
+<div class="char-card" id="char-泊川">
+<div class="name">宋泊川</div>
+<div class="alias">塾师 · 推理引导者</div>
+<div class="tags"><span class="tag">推理引导</span><span class="tag">二本书</span></div>
+<div class="fields">
+<span class="label">年龄</span><span class="value">三十出头</span>
+<span class="label">身份</span><span class="value">陆渊泽的先生，外乡人。随身携带两本书：《密室讲义》与《踏雪无痕》。</span>
+<span class="label">特点</span><span class="value">从不卷入争执。看得清所有细节，但总得出错误结论。</span>
+</div>
+<div class="desc">他的密室讲义为故事提供了推理框架——三角归纳与双点归纳。但他的推理始终指向错误方向：沈默言、外部入侵者、管家单独作案。至死未能识破陆蕙锦。</div>
+</div>
+
+<div class="char-card" id="char-蕙安">
+<div class="name">陆长宁</div>
+<div class="alias">沉默的见证者 · 十二岁</div>
+<div class="tags"><span class="tag">隐形人</span><span class="tag">第七起被害</span></div>
+<div class="fields">
+<span class="label">年龄</span><span class="value">十二岁</span>
+<span class="label">身份</span><span class="value">陆渊亭之女，陆承运的孙女。</span>
+<span class="label">能力</span><span class="value">极度敏锐的沉默观察力。读过《洗冤集录》，但从不展露。</span>
+</div>
+<div class="desc">她在每一起命案现场以"不在场"的姿态出现，但她的眼睛记住了每一个人的表情和动作。她是全书最清醒的见证者。船沉时她看着天空最后一点光，想起了母亲。</div>
+</div>
+
+<h2>已故人物</h2>
+
+<div class="char-card">
+<div class="name">陆渊亭</div>
+<div class="alias">长子 · 第二起被害</div>
+<div class="tags"><span class="tag">纨绔</span></div>
+<div class="fields">
+<span class="label">年龄</span><span class="value">三十四岁</span>
+<span class="label">身份</span><span class="value">陆承运长子。用嚣张掩盖无能，用身份压人掩盖恐惧。</span>
+</div>
+<div class="desc">第二起宗族堂混战中死亡，尸体被用于五角星排列。</div>
+</div>
+
+<div class="char-card">
+<div class="name">陆渊临</div>
+<div class="alias">三子 · 嫁祸对象</div>
+<div class="tags"><span class="tag">被嫁祸</span><span class="tag">尸体失踪</span></div>
+<div class="fields">
+<span class="label">年龄</span><span class="value">二十六岁</span>
+<span class="label">身份</span><span class="value">陆承运三子，自立门户做茶叶生意。温和寡言，被父亲看不上。</span>
+</div>
+<div class="desc">第二起死亡。尸体被完整移走藏于暗间。第六起与其他三人尸体一同焚烧。他的"失踪"被设计成"凶手逃跑"的假象。</div>
+</div>
+
+<div class="char-card">
+<div class="name">苏念慈</div>
+<div class="alias">厨娘兼郎中 · 第四起被害</div>
+<div class="tags"><span class="tag">草药通晓</span></div>
+<div class="fields">
+<span class="label">年龄</span><span class="value">四十二岁</span>
+<span class="label">身份</span><span class="value">江湖游医之女，通晓草药。当年给陆承运提供辨别血脉的偏方——导致顾婉卿第一个孩子被摔死。</span>
+</div>
+<div class="desc">第四起被扼杀于仆人房。她的死是复仇中最具个人色彩的清算。</div>
+</div>
+
+<h2>已故配角</h2>
+<div class="char-card">
+<div class="name">赵廷芳</div><div class="alias">陆蕙锦之夫 · 第二起被害</div>
+<div class="tags"><span class="tag">赵家长子</span><span class="tag">施虐者</span></div>
+<div class="desc">赵家是陆承运当年谋害兄长的同谋。他以联姻之名娶了陆蕙锦，实际上从未把她当作妻子。第二起死于宗族堂。</div>
+</div>
+<div class="char-card">
+<div class="name">林素芬</div><div class="alias">陆渊亭之妻 · 第二起被害</div>
+<div class="desc">温顺隐忍的书香女子。捻佛珠是她唯一的抗议方式。第二起死于宗族堂。</div>
+</div>
+
+<footer>归墟七章 · 人物介绍</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>线索与视角映射 · 归墟七章</title>
+<script src="content/vol-1/content-data.js"></script><script src="content/vol-2/content-data.js"></script><script src="content/vol-3/content-data.js"></script><script src="content/vol-4/content-data.js"></script><script src="content/vol-5/content-data.js"></script><script src="content/vol-6/content-data.js"></script><script src="content/vol-7/content-data.js"></script><script src="content/vol-8/content-data.js"></script><script src="content/vol-9/content-data.js"></script><script src="content/vol-10/content-data.js"></script>
+<style>
+@font-face { font-family: 'Crimson Pro'; src: url('_shared/fonts/CrimsonPro-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Lora'; src: url('_shared/fonts/Lora-Regular.ttf'); font-weight: 400; }
+:root { --bg: #0c0c0c; --bg2: #141414; --ink: #d4c8a8; --muted: #7a7260; --rule: #2e2a22; --accent: #c9a84c; --accent2: #8b4a3a; --sea: #3a6a7a; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Lora','Noto Serif SC',serif; font-size: 15px; line-height: 1.8; padding: 2rem 1rem; }
+.container { max-width: 960px; margin: 0 auto; }
+h1 { font-family: 'Crimson Pro',serif; font-size: 1.8rem; font-weight: 400; color: var(--sea); margin-bottom: 0.3rem; }
+.subtitle { font-size: 0.75rem; color: var(--muted); margin-bottom: 1.5rem; }
+.back-link { display: inline-block; color: var(--muted); text-decoration: none; font-size: 0.7rem; border: 1px solid var(--rule); padding: 0.25rem 0.6rem; border-radius: 3px; margin-bottom: 1.5rem; transition: all 0.2s; }
+.back-link:hover { border-color: var(--muted); color: var(--ink); }
+
+/* Tabs */
+.tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
+.tab-btn { background: none; border: none; color: var(--muted); font-family: 'Crimson Pro',serif; font-size: 0.85rem; letter-spacing: 0.06em; padding: 0.5rem 1.5rem; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Filter */
+.filter-bar { display: flex; gap: 0.4rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+.filter-bar input { background: var(--bg2); border: 1px solid var(--rule); color: var(--ink); padding: 0.35rem 0.7rem; border-radius: 4px; font-size: 0.78rem; width: 200px; font-family: inherit; }
+.filter-bar input:focus { outline: none; border-color: var(--accent); }
+.filter-tag { font-size: 0.62rem; padding: 0.18rem 0.45rem; border: 1px solid var(--rule); border-radius: 3px; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+.filter-tag:hover, .filter-tag.active { border-color: var(--accent); color: var(--accent); }
+
+/* Vol group */
+.vol-group { margin-bottom: 1.5rem; }
+.vol-group-title { font-family: 'Crimson Pro',serif; font-size: 0.9rem; color: var(--sea); letter-spacing: 0.04em; margin-bottom: 0.5rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); }
+
+/* Cards in clue→note view */
+.clue-card { margin-bottom: 0.6rem; padding: 0.6rem 0.8rem; background: rgba(20,20,20,0.5); border: 1px solid var(--rule); border-radius: 4px; }
+.clue-card .clue-main { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.clue-card .clue-main:hover .clue-text { color: var(--ink); }
+.clue-card .clue-icon { color: var(--accent); font-size: 0.65rem; flex-shrink: 0; }
+.clue-card .clue-text { color: var(--accent); border-bottom: 1px dotted var(--accent); font-size: 0.78rem; transition: color 0.2s; }
+.clue-card .clue-vol { font-size: 0.58rem; color: var(--muted); margin-left: auto; white-space: nowrap; }
+.clue-card .clue-notes { display: none; margin-top: 0.4rem; padding-left: 1.2rem; border-left: 2px solid var(--rule); }
+.clue-card.expanded .clue-notes { display: block; }
+.clue-card.expanded { border-color: var(--accent); background: rgba(201,168,76,0.04); }
+.note-mini { display: flex; align-items: center; gap: 0.4rem; padding: 0.15rem 0; font-size: 0.68rem; color: var(--muted); }
+.note-mini .note-pov { font-size: 0.52rem; padding: 0.04rem 0.3rem; border-radius: 2px; border: 1px solid var(--rule); flex-shrink: 0; }
+.note-mini .note-pov.yuanze { border-color: #7a9e7a; color: #7a9e7a; }
+.note-mini .note-pov.huijin { border-color: #9a6a7a; color: #9a6a7a; }
+.note-mini .note-pov.shouzheng { border-color: #c04040; color: #c04040; }
+.note-mini .note-pov.bochuan { border-color: #5a7a9a; color: #5a7a9a; }
+.note-mini .note-label-text { flex: 1; }
+.note-mini .note-link { font-size: 0.55rem; color: var(--sea); text-decoration: none; opacity: 0; transition: opacity 0.2s; }
+.note-mini:hover .note-link { opacity: 1; }
+.note-link:hover { color: var(--accent); }
+
+/* Cards in note→clue view */
+.note-card { margin-bottom: 0.6rem; padding: 0.6rem 0.8rem; background: rgba(20,20,20,0.5); border: 1px solid var(--rule); border-radius: 4px; }
+.note-card .note-main { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.note-card .note-main:hover .note-card-label { color: var(--ink); }
+.note-card .note-pov { font-size: 0.55rem; padding: 0.04rem 0.3rem; border-radius: 2px; border: 1px solid var(--rule); flex-shrink: 0; }
+.note-card .note-pov.yuanze { border-color: #7a9e7a; color: #7a9e7a; }
+.note-card .note-pov.huijin { border-color: #9a6a7a; color: #9a6a7a; }
+.note-card .note-pov.shouzheng { border-color: #c04040; color: #c04040; }
+.note-card .note-pov.bochuan { border-color: #5a7a9a; color: #5a7a9a; }
+.note-card .note-card-label { font-size: 0.75rem; color: var(--muted); flex: 1; transition: color 0.2s; }
+.note-card .note-vol { font-size: 0.58rem; color: var(--muted); margin-left: auto; white-space: nowrap; }
+.note-card .note-clues { display: none; margin-top: 0.4rem; padding-left: 1.2rem; border-left: 2px solid var(--rule); }
+.note-card.expanded .note-clues { display: block; }
+.note-card.expanded { border-color: rgba(122,158,122,0.5); background: rgba(122,158,122,0.03); }
+.clue-mini { display: flex; align-items: center; gap: 0.4rem; padding: 0.15rem 0; font-size: 0.68rem; }
+.clue-mini .clue-mini-icon { color: var(--accent); font-size: 0.55rem; flex-shrink: 0; }
+.clue-mini .clue-mini-text { color: var(--accent); border-bottom: 1px dotted var(--accent); }
+.clue-mini .clue-mini-time { font-size: 0.58rem; color: var(--muted); margin-left: auto; }
+.clue-mini .clue-mini-link { font-size: 0.55rem; color: var(--sea); text-decoration: none; opacity: 0; transition: opacity 0.2s; }
+.clue-mini:hover .clue-mini-link { opacity: 1; }
+.clue-mini-link:hover { color: var(--accent); }
+
+.section-time-sm { font-size: 0.58rem; color: var(--muted); opacity: 0.6; }
+
+footer { text-align: center; margin-top: 3rem; font-size: 0.65rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+<a class="back-link" href="index.html">← 返回主页</a>
+<h1>线索与视角映射</h1>
+<div class="subtitle">展开线索查看解锁内容 · 展开视角查看所需线索 · 悬停显示跳转</div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="clue-note">线索 → 视角</button>
+  <button class="tab-btn" data-tab="note-clue">视角 → 线索</button>
+</div>
+
+<div class="filter-bar">
+  <input type="text" id="filter-input" placeholder="搜索...">
+  <span class="filter-tag active" data-filter="all">全部</span>
+  <span class="filter-tag" data-filter="yuanze">陆渊泽</span>
+  <span class="filter-tag" data-filter="huijin">陆蕙锦</span>
+  <span class="filter-tag" data-filter="shouzheng">陈守正</span>
+  <span class="filter-tag" data-filter="bochuan">宋泊川</span>
+</div>
+
+<div id="content"></div>
+<footer>归墟七章 · 线索映射</footer>
+</div>
+
+<script src="_shared/manifest-data.js"></script>
+<script>
+(function() {
+  var manifest = window.GUIXU_MANIFEST;
+  if (!manifest) { document.getElementById('content').innerHTML = '<p style="color:var(--muted)">数据加载失败</p>'; return; }
+
+  var container = document.getElementById('content');
+  var filterInput = document.getElementById('filter-input');
+  var currentTab = 'clue-note';
+  var currentFilter = 'all';
+
+  // Build all data
+  var allSections = [];
+  manifest.volumes.forEach(function(vol) {
+    var data = (window.GUIXU_DATA || {})[vol.id];
+    if (!data) return;
+    var div = document.createElement('div');
+    div.innerHTML = data;
+    var sections = div.querySelectorAll('.section');
+    sections.forEach(function(sec) {
+      var sid = sec.getAttribute('data-section-id');
+      var title = sec.querySelector('.section-title');
+      var time = sec.querySelector('.section-time');
+      var titleText = title ? title.textContent : '';
+      var timeText = time ? time.textContent : '';
+
+      var clueEls = sec.querySelectorAll('.clue');
+      var noteEls = sec.querySelectorAll('.perspective-note');
+
+      var clues = [];
+      clueEls.forEach(function(c) {
+        clues.push({ text: c.textContent.trim().slice(0, 40), id: c.getAttribute('data-clue-id') || '' });
+      });
+      var notes = [];
+      noteEls.forEach(function(n) {
+        var label = n.querySelector('.note-label');
+        notes.push({ pov: n.getAttribute('data-pov') || '', label: label ? label.textContent : '' });
+      });
+
+      if (clues.length > 0 || notes.length > 0) {
+        allSections.push({
+          vol: vol, sid: sid, title: titleText, time: timeText,
+          clues: clues, notes: notes
+        });
+      }
+    });
+  });
+
+  function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function renderClueNoteView() {
+    var html = '';
+    var volsDone = {};
+    allSections.forEach(function(sec) {
+      var vid = sec.vol.id;
+      if (!volsDone[vid]) {
+        volsDone[vid] = true;
+        html += '<div class="vol-group"><div class="vol-group-title">卷之' + sec.vol.numShort + ' · ' + esc(sec.vol.title) + '</div>';
+      }
+
+      sec.clues.forEach(function(clue) {
+        html += '<div class="clue-card" data-sid="' + sec.sid + '" data-vol="' + vid + '" data-povs="' + sec.notes.map(function(n){return n.pov}).join(',') + '" data-search="' + esc(clue.text) + ' ' + sec.notes.map(function(n){return n.label}).join(' ') + '">';
+        html += '<div class="clue-main" onclick="this.parentElement.classList.toggle(\'expanded\')">';
+        html += '<span class="clue-icon">◆</span>';
+        html += '<span class="clue-text">' + esc(clue.text) + '</span>';
+        html += '<span class="clue-vol">' + esc(sec.vol.title) + ' · ' + esc(sec.title) + '</span>';
+        html += '</div>';
+        html += '<div class="clue-notes">';
+        html += '<div class="section-time-sm">' + esc(sec.title) + ' · ' + esc(sec.time) + '</div>';
+        sec.notes.forEach(function(n) {
+          html += '<div class="note-mini">';
+          html += '<span class="note-pov ' + n.pov + '">' + esc(n.pov) + '</span>';
+          html += '<span class="note-label-text">' + esc(n.label) + '</span>';
+          html += '<a class="note-link" href="index.html#vol-' + vid + '" target="_blank">跳转</a>';
+          html += '</div>';
+        });
+        html += '</div>';
+        html += '</div>';
+      });
+    });
+    html += '</div>';
+    container.innerHTML = html || '<p style="color:var(--muted)">无数据</p>';
+  }
+
+  function renderNoteClueView() {
+    var html = '';
+    var volsDone = {};
+    allSections.forEach(function(sec) {
+      var vid = sec.vol.id;
+      if (!volsDone[vid]) {
+        volsDone[vid] = true;
+        html += '<div class="vol-group"><div class="vol-group-title">卷之' + sec.vol.numShort + ' · ' + esc(sec.vol.title) + '</div>';
+      }
+
+      sec.notes.forEach(function(note) {
+        html += '<div class="note-card" data-sid="' + sec.sid + '" data-vol="' + vid + '" data-povs="' + sec.notes.map(function(n){return n.pov}).join(',') + '" data-search="' + esc(note.label) + ' ' + sec.clues.map(function(c){return c.text}).join(' ') + '">';
+        html += '<div class="note-main" onclick="this.parentElement.classList.toggle(\'expanded\')">';
+        html += '<span class="note-pov ' + note.pov + '">' + esc(note.pov) + '</span>';
+        html += '<span class="note-card-label">' + esc(note.label) + '</span>';
+        html += '<span class="note-vol">' + esc(sec.vol.title) + ' · ' + esc(sec.title) + '</span>';
+        html += '</div>';
+        html += '<div class="note-clues">';
+        html += '<div class="section-time-sm">需要集齐以下线索（' + sec.clues.length + '条）：</div>';
+        sec.clues.forEach(function(c) {
+          html += '<div class="clue-mini">';
+          html += '<span class="clue-mini-icon">◆</span>';
+          html += '<span class="clue-mini-text">' + esc(c.text) + '</span>';
+          html += '<span class="clue-mini-time">' + esc(sec.time) + '</span>';
+          html += '<a class="clue-mini-link" href="index.html#vol-' + vid + '" target="_blank">跳转</a>';
+          html += '</div>';
+        });
+        if (sec.clues.length === 0) {
+          html += '<div style="font-size:0.65rem;color:var(--muted);opacity:0.5">无前置线索</div>';
+        }
+        html += '</div>';
+        html += '</div>';
+      });
+    });
+    html += '</div>';
+    container.innerHTML = html || '<p style="color:var(--muted)">无数据</p>';
+  }
+
+  function applyFilter() {
+    var query = filterInput.value.toLowerCase();
+    var cards = container.querySelectorAll('.clue-card, .note-card');
+    cards.forEach(function(card) {
+      var povs = (card.getAttribute('data-povs') || '').split(',');
+      var search = (card.getAttribute('data-search') || '').toLowerCase();
+
+      var show = currentFilter === 'all' || povs.indexOf(currentFilter) !== -1;
+      if (show && query) {
+        show = search.indexOf(query) !== -1;
+      }
+      card.style.display = show ? '' : 'none';
+    });
+  }
+
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    btn.onclick = function() {
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      currentTab = this.getAttribute('data-tab');
+      if (currentTab === 'clue-note') renderClueNoteView();
+      else renderNoteClueView();
+      applyFilter();
+    };
+  });
+
+  // Filters
+  document.querySelectorAll('.filter-tag').forEach(function(tag) {
+    tag.onclick = function() {
+      document.querySelectorAll('.filter-tag').forEach(function(t) { t.classList.remove('active'); });
+      this.classList.add('active');
+      currentFilter = this.getAttribute('data-filter');
+      applyFilter();
+    };
+  });
+  filterInput.oninput = function() { applyFilter(); };
+
+  // Initial render
+  renderClueNoteView();
+})();
+</script>
+</body>
+</html>

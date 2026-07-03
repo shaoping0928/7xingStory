@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青龙屿 · 归墟七章</title>
+<link rel="stylesheet" href="_shared/style.css">
+</head>
+<body>
+
+<header id="app-header">
+  <button id="menu-toggle" class="menu-btn" title="目录">☰</button>
+  <span id="header-title">青龙屿</span>
+  <div id="reading-progress" class="reading-progress">
+    <span id="progress-text">—</span>
+    <div class="progress-bar-mini"><div id="progress-fill" class="progress-fill"></div></div>
+  </div>
+</header>
+
+<nav id="sidebar" class="sidebar collapsed">
+  <div class="sidebar-inner">
+    <div class="sidebar-home" id="sidebar-home">青龙屿 · 归墟七章</div>
+    <div id="volume-list"></div>
+    <div class="sidebar-footer">
+      <a href="characters/index.html">人物</a>
+      <a href="outline/guixu-outline.html">大纲</a>
+      <a href="线索与视角映射.html">线索</a>
+      <button id="reset-progress" class="reset-btn">重置进度</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content" class="main-area">
+  <section id="cover-section" class="cover">
+    <div class="constellation">七 星 归 墟</div>
+    <h1>青龙屿</h1>
+    <div class="vol-title">归墟七章 · 十卷</div>
+    <div class="epigraph">
+      "东海有屿，形如卧龙，名曰青龙。<br>
+      每年腊月，陆氏族人自四方渡海而来——<br>
+      今年，没有人知道这是最后一次。"
+    </div>
+  </section>
+
+  <div id="volume-index" class="vol-index">
+    <h2 class="index-title">正 篇</h2>
+    <div class="vol-grid" id="vol-grid-static">
+      <a class="vol-card" href="#vol-vol-1"><span class="vol-card-num">卷之一</span><span class="vol-card-title">暗流涌动的归途</span><span class="vol-card-sub">腊月初一 · 登岛</span></a>
+      <a class="vol-card" href="#vol-vol-2"><span class="vol-card-num">卷之二</span><span class="vol-card-title">暴雪将封的黄昏</span><span class="vol-card-sub">腊月初二 · 宗族堂</span></a>
+      <a class="vol-card" href="#vol-vol-3"><span class="vol-card-num">卷之三</span><span class="vol-card-title">角木悬虚的黑蛟</span><span class="vol-card-sub">第一起 · 书房悬案</span></a>
+      <a class="vol-card" href="#vol-vol-4"><span class="vol-card-num">卷之四</span><span class="vol-card-title">亢金沉星的残龙</span><span class="vol-card-sub">第二起 · 宗族堂血宴</span></a>
+      <a class="vol-card" href="#vol-vol-5"><span class="vol-card-num">卷之五</span><span class="vol-card-title">氐土雪隐的黯貉</span><span class="vol-card-sub">第三起 · 仓库迷踪</span></a>
+      <a class="vol-card" href="#vol-vol-6"><span class="vol-card-num">卷之六</span><span class="vol-card-title">房日断魂的狡兔</span><span class="vol-card-sub">第四起 · 仆人房疑云</span></a>
+      <a class="vol-card" href="#vol-vol-7"><span class="vol-card-num">卷之七</span><span class="vol-card-title">围炉话鬼的残局</span><span class="vol-card-sub">间章 · 推理</span></a>
+      <a class="vol-card" href="#vol-vol-8"><span class="vol-card-num">卷之八</span><span class="vol-card-title">心月惑言的妖狐</span><span class="vol-card-sub">第五起 · 指控</span></a>
+      <a class="vol-card" href="#vol-vol-9"><span class="vol-card-num">卷之九</span><span class="vol-card-title">尾火焚碑的赤虎</span><span class="vol-card-sub">第六起 · 大火</span></a>
+      <a class="vol-card" href="#vol-vol-10"><span class="vol-card-num">卷之十</span><span class="vol-card-title">箕水覆舟的凶豹</span><span class="vol-card-sub">第七起 · 离岛</span></a>
+    </div>
+  </div>
+</main>
+
+<div id="tooltip" class="tooltip"></div>
+
+<div id="note-toast" class="note-toast"></div>
+
+<script src="_shared/manifest-data.js"></script>
+<script src="_shared/app.js"></script>
+</body>
+</html>
