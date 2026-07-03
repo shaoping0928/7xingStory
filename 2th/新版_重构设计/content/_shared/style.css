@@ -1,0 +1,305 @@
+/* ===========================================
+   青龙屿·十卷 — 共享样式
+   =========================================== */
+
+/* === FONTS === */
+@font-face { font-family: 'Crimson Pro'; src: url('./fonts/CrimsonPro-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Crimson Pro'; src: url('./fonts/CrimsonPro-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Crimson Pro'; src: url('./fonts/CrimsonPro-Italic.ttf'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'Lora'; src: url('./fonts/Lora-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Lora'; src: url('./fonts/Lora-Italic.ttf'); font-weight: 400; font-style: italic; }
+
+/* === VARIABLES === */
+:root {
+  --bg: #0c0c0c;
+  --bg2: #161616;
+  --ink: #d4c8a8;
+  --muted: #7a7260;
+  --rule: #2e2a22;
+  --accent: #c9a84c;
+  --accent2: #8b4a3a;
+  --sea: #3a6a7a;
+  --pov-yuanze: #7a9e7a;
+  --pov-huijin: #9a6a7a;
+  --pov-shouzheng: #c04040;
+  --pov-bochuan: #5a7a9a;
+}
+
+/* === RESET === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Lora', 'Noto Serif SC', 'STSong', 'SimSun', serif;
+  font-size: 18px;
+  line-height: 1.9;
+  min-height: 100vh;
+}
+
+/* === PROGRESS BAR === */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 2px;
+  z-index: 100; transition: width 0.1s linear;
+}
+
+/* === COVER === */
+.cover {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 3rem 2rem;
+  position: relative;
+}
+.cover::before {
+  content: ''; position: absolute; top: 15%; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 60px; background: var(--sea); opacity: 0.25;
+}
+.cover .constellation {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.9rem; letter-spacing: 0.35em;
+  color: var(--muted); margin-bottom: 2rem;
+}
+.cover .series {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.75rem; letter-spacing: 0.2em;
+  color: var(--accent2); margin-bottom: 1rem;
+}
+.cover h1 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 2.8rem; font-weight: 400;
+  letter-spacing: 0.15em; margin-bottom: 0.5rem;
+}
+.cover .vol-title {
+  font-size: 1rem; color: var(--muted);
+  letter-spacing: 0.12em; margin-bottom: 2.5rem;
+}
+.cover .epigraph {
+  font-style: italic; font-size: 0.92rem;
+  color: var(--muted); max-width: 480px;
+  line-height: 2.2; opacity: 0.65;
+}
+.cover .scroll-hint {
+  position: absolute; bottom: 2rem;
+  font-size: 0.65rem; letter-spacing: 0.15em;
+  color: var(--muted); opacity: 0.35;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.5; }
+}
+
+/* === RECAP === */
+.recap {
+  max-width: 640px; margin: 0 auto 3rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--bg2); border: 1px solid var(--rule);
+  border-radius: 6px; font-size: 0.85em;
+  line-height: 1.85; color: var(--muted);
+}
+.recap .recap-label {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.65rem; letter-spacing: 0.1em;
+  display: block; margin-bottom: 0.5rem;
+}
+
+/* === POV BAR === */
+.pov-bar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(12,12,12,0.94); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.6rem 1rem;
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.3rem;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+.pov-bar.visible { opacity: 1; }
+.pov-bar .pov-label {
+  font-size: 0.62rem; letter-spacing: 0.12em;
+  color: var(--muted); margin-right: 0.5rem;
+}
+.pov-tab {
+  background: none; border: 1px solid var(--rule); color: var(--muted);
+  font-family: 'Crimson Pro', serif; font-size: 0.68rem; letter-spacing: 0.06em;
+  padding: 0.35rem 0.85rem; cursor: pointer; border-radius: 3px;
+  transition: all 0.25s;
+}
+.pov-tab:hover { border-color: var(--muted); color: var(--ink); }
+.pov-tab.active { border-color: var(--sea); color: var(--sea); background: rgba(58,106,122,0.06); }
+.pov-tab[data-pov="yuanze"].active { border-color: var(--pov-yuanze); color: var(--pov-yuanze); background: rgba(122,158,122,0.06); }
+.pov-tab[data-pov="huijin"].active { border-color: var(--pov-huijin); color: var(--pov-huijin); background: rgba(154,106,122,0.06); }
+.pov-tab[data-pov="shouzheng"].active { border-color: var(--pov-shouzheng); color: var(--pov-shouzheng); background: rgba(192,64,64,0.06); }
+.pov-tab[data-pov="bochuan"].active { border-color: var(--pov-bochuan); color: var(--pov-bochuan); background: rgba(90,122,154,0.06); }
+
+/* === MAIN CONTENT === */
+.main-content { max-width: 700px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+/* === SECTION === */
+.section { margin-bottom: 4rem; }
+.section-header {
+  display: flex; align-items: baseline; gap: 0.8rem;
+  margin-bottom: 1.8rem; padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.section-header .section-num {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.72rem; letter-spacing: 0.1em;
+}
+.section-header .section-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.15rem; font-weight: 400; letter-spacing: 0.06em;
+  color: var(--ink);
+}
+.section-header .section-time {
+  font-size: 0.68rem; color: var(--muted);
+  margin-left: auto;
+}
+
+/* === NARRATIVE TEXT === */
+.section-body p {
+  text-indent: 2em; margin-bottom: 1.3em;
+}
+.section-body p:first-child { text-indent: 0; }
+.section-body p:first-child::first-letter {
+  font-family: 'Crimson Pro', serif;
+  font-size: 2.4em; float: left;
+  line-height: 0.8; margin-right: 0.12em;
+  margin-top: 0.04em;
+}
+
+/* === PERSPECTIVE NOTES === */
+.perspective-note {
+  display: none;
+  margin: 1.3em 0; padding: 0.9em 1.3em;
+  border-left: 3px solid var(--rule);
+  background: var(--bg2);
+  font-size: 0.88em; line-height: 1.85;
+  color: var(--muted); border-radius: 0 4px 4px 0;
+}
+.perspective-note .note-label {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.65rem; letter-spacing: 0.08em;
+  margin-bottom: 0.5em; display: block;
+}
+.perspective-note.visible {
+  display: block;
+  animation: fadeIn 0.35s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.perspective-note[data-pov="yuanze"] { border-left-color: var(--pov-yuanze); }
+.perspective-note[data-pov="yuanze"] .note-label { color: var(--pov-yuanze); }
+.perspective-note[data-pov="huijin"] { border-left-color: var(--pov-huijin); }
+.perspective-note[data-pov="huijin"] .note-label { color: var(--pov-huijin); }
+.perspective-note[data-pov="shouzheng"] { border-left-color: var(--pov-shouzheng); }
+.perspective-note[data-pov="shouzheng"] .note-label { color: var(--pov-shouzheng); }
+.perspective-note[data-pov="bochuan"] { border-left-color: var(--pov-bochuan); }
+.perspective-note[data-pov="bochuan"] .note-label { color: var(--pov-bochuan); }
+
+/* === DIVIDER === */
+.divider {
+  text-align: center; margin: 3rem 0 2rem;
+  position: relative;
+}
+.divider::before {
+  content: ''; position: absolute; top: 50%;
+  left: 0; right: 0; height: 1px; background: var(--rule);
+}
+.divider .symbol {
+  position: relative; display: inline-block;
+  background: var(--bg); padding: 0 1rem;
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.7rem; letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+/* === CLUE === */
+.clue {
+  border-bottom: 1px dashed;
+  cursor: help;
+  transition: color 0.2s, border-color 0.2s;
+}
+.clue:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* === CHAR TAG === */
+.char-tag {
+  display: inline-block;
+  font-size: 0.7em; padding: 0.08em 0.45em;
+  border: 1px solid var(--rule); border-radius: 3px;
+  color: var(--muted); margin: 0 0.1em;
+  background: rgba(22,22,22,0.5);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+/* === ATMOSPHERE BLOCK === */
+.atmo-block {
+  margin: 1.5em 0; padding: 1.2em 1.5em;
+  background: var(--bg2); border: 1px solid var(--rule);
+  border-radius: 4px; font-size: 0.84em;
+  line-height: 1.85; color: var(--muted); text-align: center;
+}
+.atmo-block .atmo-icon {
+  font-size: 1.4rem; margin-bottom: 0.3em;
+  display: block; opacity: 0.6;
+}
+
+/* === FOOTER === */
+.volume-footer {
+  text-align: center; padding: 3rem 0 2rem;
+  border-top: 1px solid var(--rule); margin-top: 3rem;
+}
+.volume-footer .next-vol {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.7rem; letter-spacing: 0.12em;
+  color: var(--muted); margin-bottom: 0.4rem;
+}
+.volume-footer .next-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem; letter-spacing: 0.08em;
+  margin-top: 0.3rem;
+}
+
+/* === TOOLTIP === */
+.tooltip {
+  position: fixed; z-index: 200;
+  background: var(--bg2); border: 1px solid var(--rule);
+  padding: 0.5rem 0.8rem; font-size: 0.68rem;
+  color: var(--muted); max-width: 260px;
+  line-height: 1.7; pointer-events: none;
+  opacity: 0; transition: opacity 0.15s;
+  border-radius: 4px;
+}
+.tooltip.show { opacity: 1; }
+
+/* === VOLUME NAV === */
+.vol-nav {
+  display: flex; justify-content: center;
+  gap: 0.4rem; margin: 2rem 0; flex-wrap: wrap;
+}
+.vol-nav a {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.65rem; color: var(--muted);
+  text-decoration: none; border: 1px solid var(--rule);
+  padding: 0.28rem 0.6rem; border-radius: 3px;
+  transition: all 0.2s;
+}
+.vol-nav a:hover { border-color: var(--muted); color: var(--ink); }
+.vol-nav a.current {
+  pointer-events: none;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .cover { padding: 2rem 1rem; }
+  .cover h1 { font-size: 2rem; }
+  .main-content { padding: 1.5rem 1rem; }
+  .pov-tab { font-size: 0.6rem; padding: 0.25rem 0.55rem; }
+  .section-body p:first-child::first-letter { font-size: 1.8em; }
+  .vol-nav { gap: 0.25rem; }
+  .vol-nav a { padding: 0.22rem 0.45rem; }
+}

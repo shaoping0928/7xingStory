@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青龙屿 · 归墟七章</title>
+<style>
+@font-face { font-family: 'Crimson Pro'; src: url('./_shared/fonts/CrimsonPro-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Crimson Pro'; src: url('./_shared/fonts/CrimsonPro-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Lora'; src: url('./_shared/fonts/Lora-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Lora'; src: url('./_shared/fonts/Lora-Italic.ttf'); font-weight: 400; font-style: italic; }
+
+:root {
+  --bg: #0c0c0c; --ink: #d4c8a8; --muted: #7a7260;
+  --rule: #2e2a22; --accent: #c9a84c; --accent2: #8b4a3a; --sea: #3a6a7a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: 'Lora', 'Noto Serif SC', serif;
+  font-size: 16px; line-height: 2; min-height: 100vh;
+}
+
+.cover {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 2rem; border-bottom: 1px solid var(--rule);
+}
+.cover h1 { font-family: 'Crimson Pro', serif; font-size: 3.2rem; font-weight: 400; letter-spacing: 0.15em; color: var(--sea); margin-bottom: 0.5rem; }
+.cover .subtitle { font-size: 1rem; color: var(--muted); letter-spacing: 0.2em; margin-bottom: 2rem; }
+.cover .epigraph { font-style: italic; font-size: 0.9rem; color: var(--muted); max-width: 500px; line-height: 2.2; opacity: 0.6; }
+
+main { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+.vol-grid { display: flex; flex-direction: column; gap: 0.8rem; }
+.vol-card {
+  display: flex; align-items: baseline; gap: 1rem;
+  padding: 1rem 1.5rem; background: rgba(22,22,22,0.6);
+  border: 1px solid var(--rule); border-radius: 6px;
+  text-decoration: none; transition: all 0.3s;
+}
+.vol-card:hover { border-color: var(--sea); background: rgba(58,106,122,0.06); }
+.vol-card.coming-soon { opacity: 0.3; pointer-events: none; }
+.vol-card .vol-num { font-family: 'Crimson Pro', serif; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--sea); min-width: 3.5em; }
+.vol-card .vol-title { font-family: 'Crimson Pro', serif; font-size: 1.1rem; font-weight: 400; letter-spacing: 0.06em; color: var(--ink); }
+.vol-card .vol-subtitle { font-size: 0.75rem; color: var(--muted); margin-left: auto; white-space: nowrap; }
+.vol-card .vol-tag { display: inline-block; font-size: 0.6rem; padding: 0.1rem 0.4rem; border: 1px solid var(--accent2); border-radius: 3px; color: var(--accent2); margin-left: 0.5rem; letter-spacing: 0.04em; }
+h2 { font-family: 'Crimson Pro', serif; font-size: 1.1rem; font-weight: 400; letter-spacing: 0.08em; color: var(--sea); margin: 3rem 0 1.2rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); }
+footer { text-align: center; padding: 3rem 0 2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.7rem; letter-spacing: 0.08em; }
+
+@media (max-width: 600px) {
+  body { font-size: 14px; }
+  .cover h1 { font-size: 2rem; }
+  .vol-card { flex-wrap: wrap; }
+  .vol-card .vol-subtitle { margin-left: 0; width: 100%; margin-top: 0.2rem; }
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>青龙屿</h1>
+  <div class="subtitle">归墟七章 · 十卷</div>
+  <div class="epigraph">
+    "东海有屿，形如卧龙，名曰青龙。<br>
+    每年腊月，陆氏族人自四方渡海而来——<br>
+    今年，没有人知道这是最后一次。"
+  </div>
+</section>
+
+<main>
+
+<h2>正 篇</h2>
+
+<div class="vol-grid">
+  <a class="vol-card" href="vol-1/全知叙事.html">
+    <span class="vol-num">卷之一</span>
+    <span class="vol-title">暗流涌动的归途</span>
+    <span class="vol-subtitle">腊月初一 · 登岛</span>
+    <span class="vol-tag">✓</span>
+  </a>
+  <a class="vol-card" href="vol-2/全知叙事.html">
+    <span class="vol-num">卷之二</span>
+    <span class="vol-title">暴雪将封的黄昏</span>
+    <span class="vol-subtitle">腊月初二 · 宗族堂</span>
+    <span class="vol-tag">✓</span>
+  </a>
+  <a class="vol-card" href="vol-3/全知叙事.html">
+    <span class="vol-num">卷之三</span>
+    <span class="vol-title">角木悬虚的黑蛟</span>
+    <span class="vol-subtitle">第一起 · 镜面密室</span>
+    <span class="vol-tag">✓</span>
+  </a>
+  <a class="vol-card" href="vol-4/全知叙事.html">
+    <span class="vol-num">卷之四</span>
+    <span class="vol-title">亢金沉星的残龙</span>
+    <span class="vol-subtitle">第二起 · 宗族堂血宴</span>
+    <span class="vol-tag">✓</span>
+  </a>
+  <a class="vol-card" href="vol-5/全知叙事.html">
+    <span class="vol-num">卷之五</span>
+    <span class="vol-title">氐土雪隐的黯貉</span>
+    <span class="vol-subtitle">第三起 · 仓库假现场</span>
+    <span class="vol-tag">✓</span>
+  </a>
+  <a class="vol-card" href="vol-6/全知叙事.html">
+    <span class="vol-num">卷之六</span>
+    <span class="vol-title">房日断魂的狡兔</span>
+    <span class="vol-subtitle">第四起 · 断钥密室</span>
+    <span class="vol-tag">✓</span>
+  </a>
+  <a class="vol-card" href="vol-7/全知叙事.html">
+    <span class="vol-num">卷之七</span>
+    <span class="vol-title">围炉话鬼的残局</span>
+    <span class="vol-subtitle">推理过渡 · 三角归纳</span>
+    <span class="vol-tag">✓</span>
+  </a>
+  <a class="vol-card" href="vol-8/全知叙事.html">
+    <span class="vol-num">卷之八</span>
+    <span class="vol-title">心月惑言的妖狐</span>
+    <span class="vol-subtitle">第五起 · 语言操控</span>
+    <span class="vol-tag">✓</span>
+  </a>
+  <a class="vol-card" href="vol-9/全知叙事.html">
+    <span class="vol-num">卷之九</span>
+    <span class="vol-title">尾火焚碑的赤虎</span>
+    <span class="vol-subtitle">第六起 · 焚尸假死</span>
+    <span class="vol-tag">✓</span>
+  </a>
+  <a class="vol-card" href="vol-10/全知叙事.html">
+    <span class="vol-num">卷之十</span>
+    <span class="vol-title">箕水覆舟的凶豹</span>
+    <span class="vol-subtitle">第七起 · 沉船灭口</span>
+    <span class="vol-tag">✓</span>
+  </a>
+</div>
+
+<h2>设 计 文 档</h2>
+<div class="vol-grid">
+  <a class="vol-card" href="characters/character-design.html">
+    <span class="vol-num">人物</span>
+    <span class="vol-title">人物设计总纲</span>
+    <span class="vol-subtitle">字辈谱 · 关系 · 三层误导</span>
+  </a>
+  <a class="vol-card" href="../修改方向.md">
+    <span class="vol-num">动机</span>
+    <span class="vol-title">修改方向</span>
+    <span class="vol-subtitle">杀兄篡位 · 跨代复仇</span>
+  </a>
+  <a class="vol-card" href="../改进方向.md">
+    <span class="vol-num">架构</span>
+    <span class="vol-title">改进方向</span>
+    <span class="vol-subtitle">三层误导 · 五项改动</span>
+  </a>
+  <a class="vol-card" href="outline/guixu-outline.html">
+    <span class="vol-num">大纲</span>
+    <span class="vol-title">归墟大纲</span>
+    <span class="vol-subtitle">十卷结构 · 事件时间线</span>
+  </a>
+</div>
+
+</main>
+<footer>青龙屿 · 归墟七章 &nbsp;|&nbsp; 十卷全本</footer>
+</body>
+</html>
