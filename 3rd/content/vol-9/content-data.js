@@ -1,5 +1,4 @@
-window.GUIXU_DATA = window.GUIXU_DATA || {};
-window.GUIXU_DATA['vol-9'] = `<section class="section" data-section-id="vol-9-s1">
+window.GUIXU_DATA=window.GUIXU_DATA||{};window.GUIXU_DATA['vol-9']=`<section class="section" data-section-id="vol-9-s1">
   <div class="section-header">
     <span class="section-num">一</span>
     <span class="section-title">焦味</span>
@@ -213,6 +212,9 @@ window.GUIXU_DATA['vol-9'] = `<section class="section" data-section-id="vol-9-s1
     <p>陆长宁蜷在船舱最里面——水已经淹到她光着的那只脚了。她没有缩脚。她只是安静地低头看着水——那个暗色的、寒冷的、正在悄悄吃掉整条船的海水，正从她的脚趾之间流过。她抬起头，望着船尾后面那片越来越小的橘红色光点。那片光点是她出生的地方。是她母亲牵着她走过碎石小径的地方。是她此刻已经没有了鞋、踩在冰水里、仍然没有哭的地方。她说话了。"姐姐呢。"她说。不是问句。是陈述。</p>
 
     <p>海面上那道银色的月光带，缓慢地偏转了方向。船沿被浪推了一下，转向了南侧的暗区。在颠簸起伏的船底之下，海水穿过龙骨裂隙的声音已经不再窸窣——它在扩大。它变成了一股持续的、低沉的吸吮声。船在往下沉。很慢。但一直在。</p>
+    <p style="text-align:center;margin-top:2rem;font-size:0.8rem;color:var(--muted)">
+      <span class="clue" data-clue-id="vol-9-complete">—— 卷之九 · 终 —— 点击收集线索</span>
+    </p>
 
   </div>
 </section>

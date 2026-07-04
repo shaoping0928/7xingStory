@@ -1,4 +1,4 @@
-﻿window.GUIXU_DATA=window.GUIXU_DATA||{};window.GUIXU_DATA['vol-4']=`<section class="section" data-section-id="vol-4-s1">
+window.GUIXU_DATA=window.GUIXU_DATA||{};window.GUIXU_DATA['vol-4']=`<section class="section" data-section-id="vol-4-s1">
   <div class="section-header">
     <span class="section-num">一</span>
     <span class="section-title">移步</span>

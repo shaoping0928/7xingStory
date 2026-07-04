@@ -1,5 +1,4 @@
-window.GUIXU_DATA = window.GUIXU_DATA || {};
-window.GUIXU_DATA['vol-10'] = `<section class="section" data-section-id="vol-10-s1">
+window.GUIXU_DATA=window.GUIXU_DATA||{};window.GUIXU_DATA['vol-10']=`<section class="section" data-section-id="vol-10-s1">
   <div class="section-header">
     <span class="section-num">一</span>
     <span class="section-title">航行</span>
@@ -182,6 +181,10 @@ window.GUIXU_DATA['vol-10'] = `<section class="section" data-section-id="vol-10-
       <br><br>
              赵怀瑾——陆蕙锦唯一的孩子——将在十四年后成为陆家唯一的继承人。他将继承那座岛、那些船、那些账本、那些秘而不宣的往事。他的母亲将在他成年之前，一个字都不会告诉他。他会在一个阳光很好的下午，翻开一本旧书，在书页间发现一张发黄的纸条。纸条上写的是一串名字。其中有一个名字是陆渊泽。他查了家族档案，他查不到这个人是怎么死的。因为档案上写的是——"溺亡。时间不详。"
     </div>
+
+    <p style="text-align:center;margin-top:2rem;font-size:0.8rem;color:var(--muted)">
+      <span class="clue" data-clue-id="vol-10-complete">—— 卷之十 · 终 —— 点击收集线索</span>
+    </p>
 
   </div>
 </section>

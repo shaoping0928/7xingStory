@@ -1,5 +1,4 @@
-window.GUIXU_DATA = window.GUIXU_DATA || {};
-window.GUIXU_DATA['vol-7'] = `<section class="section" data-section-id="vol-7-s1">
+window.GUIXU_DATA=window.GUIXU_DATA||{};window.GUIXU_DATA['vol-7']=`<section class="section" data-section-id="vol-7-s1">
   <div class="section-header">
     <span class="section-num">一</span>
     <span class="section-title">断钥</span>
@@ -182,5 +181,8 @@ window.GUIXU_DATA['vol-7'] = `<section class="section" data-section-id="vol-7-s1
     <p>宋泊川没有回答这个问题。他把两本书都合上了，叠在一起，推到餐桌的最边缘。然后他抬头看了一眼窗外——雪已经大到看不清对面的屋檐了。</p>
 
     <p>"也许。"他说。"也许凶手也是一扇门。看起来锁着——但其实从来就没有真正关上。只是我们站在门外，以为自己在想办法进去。"</p>
+    <p style="text-align:center;margin-top:2rem;font-size:0.8rem;color:var(--muted)">
+      <span class="clue" data-clue-id="vol-7-complete">—— 卷之七 · 终 —— 点击收集线索</span>
+    </p>
   </div>
 </section>`;

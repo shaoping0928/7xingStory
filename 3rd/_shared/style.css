@@ -384,6 +384,13 @@ body {
 }
 .debug-clue-link:hover { color: var(--ink); }
 
+/* Nested clue inside unlocked perspective note */
+.perspective-note.unlocked .clue.investigate-mode {
+  background: rgba(201,168,76,0.06);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
 /* === NOTE TOAST === */
 .note-toast {
   position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
@@ -400,6 +407,58 @@ body {
   font-size: 0.65rem; text-align: center; padding: 0.25rem;
   z-index: 101; letter-spacing: 0.04em;
 }
+
+/* === SELECTION TOOLBAR === */
+.selection-toolbar {
+  position: absolute; z-index: 400;
+  background: var(--bg2); border: 1px solid var(--accent);
+  border-radius: 6px; padding: 0.3rem; display: flex; gap: 0.25rem;
+  opacity: 0; pointer-events: none; transition: opacity 0.15s;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+}
+.selection-toolbar.visible { opacity: 1; pointer-events: auto; }
+.sel-btn {
+  background: none; border: 1px solid var(--rule); color: var(--muted);
+  font-size: 0.62rem; padding: 0.25rem 0.5rem; border-radius: 3px;
+  cursor: pointer; white-space: nowrap; transition: all 0.2s;
+}
+.sel-btn:hover { border-color: var(--muted); color: var(--ink); }
+.sel-btn-clue:hover { border-color: var(--accent); color: var(--accent); }
+.sel-btn-require:hover { border-color: var(--accent2); color: var(--accent2); }
+.sel-btn-note:hover { border-color: var(--sea); color: var(--sea); }
+
+/* === DEBUG EDITOR === */
+.debug-edit-btn {
+  display: inline-block; font-size: 0.55rem; color: var(--accent);
+  cursor: pointer; margin-left: 0.3rem; opacity: 0; transition: opacity 0.2s;
+  vertical-align: super;
+}
+.clue:hover .debug-edit-btn, .perspective-note:hover .debug-edit-btn { opacity: 0.8; }
+.note-edit-btn { position: absolute; top: 0.3rem; right: 0.3rem; }
+
+.debug-editor-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  z-index: 500; display: flex; align-items: center; justify-content: center;
+}
+.debug-editor {
+  background: var(--bg2); border: 1px solid var(--rule); border-radius: 8px;
+  padding: 1.5rem; min-width: 400px; max-width: 600px; max-height: 80vh; overflow-y: auto;
+}
+.debug-editor h3 { font-family: 'Crimson Pro',serif; color: var(--accent); margin-bottom: 1rem; }
+.debug-editor label { display: block; margin-bottom: 0.8rem; font-size: 0.72rem; color: var(--muted); }
+.debug-editor input[type="text"], .debug-editor textarea {
+  display: block; width: 100%; margin-top: 0.2rem; padding: 0.4rem 0.6rem;
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 4px;
+  color: var(--ink); font-family: inherit; font-size: 0.8rem;
+}
+.debug-editor textarea { resize: vertical; min-height: 80px; }
+.debug-editor-actions { display: flex; gap: 0.5rem; margin-top: 1rem; justify-content: flex-end; }
+.debug-editor-save, .debug-editor-cancel, .debug-editor-remove {
+  padding: 0.4rem 1rem; border-radius: 4px; cursor: pointer; font-size: 0.75rem;
+}
+.debug-editor-save { background: var(--accent); color: var(--bg); border: none; }
+.debug-editor-cancel { background: none; border: 1px solid var(--rule); color: var(--muted); }
+.debug-editor-remove { background: none; border: 1px solid var(--accent2); color: var(--accent2); margin-right: auto; }
 
 /* === LOADING === */
 .loading {

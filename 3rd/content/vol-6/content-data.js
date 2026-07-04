@@ -1,5 +1,4 @@
-window.GUIXU_DATA = window.GUIXU_DATA || {};
-window.GUIXU_DATA['vol-6'] = `<section class="section" data-section-id="vol-6-s1">
+window.GUIXU_DATA=window.GUIXU_DATA||{};window.GUIXU_DATA['vol-6']=`<section class="section" data-section-id="vol-6-s1">
   <div class="section-header">
     <span class="section-num">一</span>
     <span class="section-title">夜袭</span>
@@ -197,5 +196,8 @@ window.GUIXU_DATA['vol-6'] = `<section class="section" data-section-id="vol-6-s1
     <p>陆蕙锦走过去，在陆长宁旁边坐了下来。她没有说话，没有拥抱她，没有任何安慰。她只是和她坐在同一级台阶上，安静地看着走廊那头——那三扇已经被撬开了窗的门。窗棂的断面在逆光里像几根被折断的肋骨。</p>
 
     <p>窗外又开始落雪了。不是暴雪——是很细的、几乎看不见的雪粉，飘进那只碗里，落在冰面上，融化成极小的水珠，然后立刻又重新结成了一层薄薄的雾。碗里的钥匙还是动也不动。冰还没有化。也许永远不会化——在这座岛上，温度不会再回升到零度以上了。</p>
+    <p style="text-align:center;margin-top:2rem;font-size:0.8rem;color:var(--muted)">
+      <span class="clue" data-clue-id="vol-6-complete">—— 卷之六 · 终 —— 点击收集线索</span>
+    </p>
   </div>
 </section>`;

@@ -1,4 +1,4 @@
-﻿window.GUIXU_MANIFEST={
+window.GUIXU_MANIFEST={
   "title": "青龙屿 · 归墟七章",
   "subtitle": "十卷",
   "epigraph": "东海有屿，形如卧龙，名曰青龙。每年腊月，陆氏族人自四方渡海而来——今年，没有人知道这是最后一次。",

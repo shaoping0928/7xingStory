@@ -1,5 +1,4 @@
-window.GUIXU_DATA = window.GUIXU_DATA || {};
-window.GUIXU_DATA['vol-8'] = `<section class="section" data-section-id="vol-8-s1">
+window.GUIXU_DATA=window.GUIXU_DATA||{};window.GUIXU_DATA['vol-8']=`<section class="section" data-section-id="vol-8-s1">
   <div class="section-header">
     <span class="section-num">一</span>
     <span class="section-title">沉默</span>
@@ -214,6 +213,9 @@ window.GUIXU_DATA['vol-8'] = `<section class="section" data-section-id="vol-8-s1
     <p>但那扇门再也没有被推开。</p>
 
     <p>走廊尽头那扇窗外的雪光从惨白变成了铅灰。天正在暗下来。青龙屿上有第五个活人正在独自穿过走廊——他知道自己要去哪里。他早在一个时辰之前就已经知道了。他要去往一个在这座岛上预置了二十八年的位置——一个别人找不到的地方。他要等。等夜足够深。等雪足够大。等尸体足够多。然后他会点燃一场火。烧掉所有不该留下的东西——包括他自己。至少，在别人的眼中，他会烧掉他自己。</p>
+    <p style="text-align:center;margin-top:2rem;font-size:0.8rem;color:var(--muted)">
+      <span class="clue" data-clue-id="vol-8-complete">—— 卷之八 · 终 —— 点击收集线索</span>
+    </p>
   </div>
 </section>
 `;
