@@ -1,0 +1,15 @@
+{
+  "title": "青龙屿 · 归墟七章",
+  "volumes": [
+    {"id": "vol-1", "num": "一", "title": "暗流涌动的归途", "theme": "sea", "constellation": "青 龙 孤 屿"},
+    {"id": "vol-2", "num": "二", "title": "暴雪将封的黄昏", "theme": "sea", "constellation": "风 雪 困 局"},
+    {"id": "vol-3", "num": "三", "title": "角木悬虚的黑蛟", "theme": "accent", "constellation": "角 木 蛟"},
+    {"id": "vol-4", "num": "四", "title": "亢金沉星的残龙", "theme": "accent2", "constellation": "亢 金 龙"},
+    {"id": "vol-5", "num": "五", "title": "氐土雪隐的黯貉", "theme": "accent", "constellation": "氐 土 貉"},
+    {"id": "vol-6", "num": "六", "title": "房日断魂的狡兔", "theme": "accent2", "constellation": "房 日 兔"},
+    {"id": "vol-7", "num": "七", "title": "围炉话鬼的残局", "theme": "sea", "constellation": "密 室 悖 论"},
+    {"id": "vol-8", "num": "八", "title": "心月惑言的妖狐", "theme": "accent2", "constellation": "心 月 狐"},
+    {"id": "vol-9", "num": "九", "title": "尾火焚碑的赤虎", "theme": "accent2", "constellation": "尾 火 虎"},
+    {"id": "vol-10", "num": "十", "title": "箕水覆舟的凶豹", "theme": "sea", "constellation": "箕 水 豹"}
+  ]
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青龙屿 · 归墟七章</title>
+<link rel="stylesheet" href="_shared/style.css">
+</head>
+<body>
+
+<header id="app-header">
+  <button id="menu-toggle" class="menu-btn">☰</button>
+  <span id="header-title">青龙屿</span>
+  <div id="reading-progress" class="reading-progress">
+    <span id="progress-text">—</span>
+  </div>
+</header>
+
+<nav id="sidebar" class="sidebar">
+  <div class="sidebar-inner">
+    <div id="sidebar-home" class="sidebar-home">青龙屿 · 归墟七章</div>
+    <div id="volume-list"></div>
+    <div class="sidebar-footer">
+      <a href="characters/index.html">人物</a>
+      <a href="outline/index.html">大纲</a>
+      <a href="timeline/index.html">时间线</a>
+      <a href="线索管理.html">线索</a>
+      <button id="reset-progress" class="reset-btn">重置进度</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content" class="main-area">
+  <section id="cover-section" class="cover">
+    <h1>青龙屿</h1>
+    <div class="vol-title">归墟七章</div>
+    <div class="epigraph">"东海有屿，形如卧龙，名曰青龙。"</div>
+  </section>
+  <div id="volume-index" class="vol-index"></div>
+</main>
+
+<div id="tooltip" class="tooltip"></div>
+<div id="note-toast" class="note-toast"></div>
+
+<script src="_shared/app.js"></script>
+</body>
+</html>

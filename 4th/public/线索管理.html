@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>线索管理 · 归墟七章</title>
+<style>
+@font-face { font-family: 'Crimson Pro'; src: url('_shared/fonts/CrimsonPro-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Lora'; src: url('_shared/fonts/Lora-Regular.ttf'); font-weight: 400; }
+:root { --bg: #0c0c0c; --bg2: #141414; --ink: #d4c8a8; --muted: #7a7260; --rule: #2e2a22; --accent: #c9a84c; --accent2: #8b4a3a; --sea: #3a6a7a; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font-family:'Lora',serif; font-size:14px; line-height:1.8; padding:2rem 1rem; }
+.container { max-width:960px; margin:0 auto; }
+h1 { font-family:'Crimson Pro',serif; font-size:1.6rem; color:var(--sea); margin-bottom:0.3rem; }
+.subtitle { font-size:0.7rem; color:var(--muted); margin-bottom:1.5rem; }
+.back-link { color:var(--muted); text-decoration:none; font-size:0.65rem; border:1px solid var(--rule); padding:0.2rem 0.5rem; border-radius:3px; }
+.vol-section { margin-bottom:1.2rem; border:1px solid var(--rule); border-radius:6px; overflow:hidden; }
+.vol-header { background:var(--bg2); padding:0.6rem 1rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+.vol-header:hover { background:rgba(201,168,76,0.04); }
+.vol-name { font-family:'Crimson Pro',serif; font-size:0.9rem; }
+.vol-arrow { font-size:0.6rem; color:var(--muted); transition:transform 0.3s; }
+.vol-arrow.open { transform:rotate(90deg); }
+.vol-body { display:none; padding:0.5rem 1rem 1rem; }
+.vol-body.show { display:block; }
+.sec-card { margin:0.6rem 0; padding:0.5rem 0.8rem; background:rgba(20,20,20,0.3); border:1px solid var(--rule); border-radius:4px; }
+.sec-title { font-size:0.7rem; color:var(--sea); }
+.sec-time { font-size:0.6rem; color:var(--muted); margin-left:0.4rem; }
+.clue-row { display:flex; align-items:center; gap:0.3rem; margin:0.2rem 0; padding:0.15rem 0.3rem; font-size:0.68rem; }
+.clue-dot { color:var(--accent); font-size:0.5rem; }
+.clue-name { color:var(--accent); border-bottom:1px dotted var(--accent); }
+.cond-row { display:flex; align-items:flex-start; gap:0.3rem; margin:0.2rem 0; padding:0.15rem 0.3rem; font-size:0.68rem; color:var(--muted); cursor:pointer; border-left:2px solid transparent; transition:all 0.2s; }
+.cond-row:hover { border-left-color:var(--sea); background:rgba(58,106,122,0.04); }
+.cond-req { font-size:0.55rem; color:var(--accent2); white-space:nowrap; margin-right:0.4rem; }
+.cond-preview { flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.cond-row .jump-link { font-size:0.5rem; color:var(--sea); text-decoration:none; opacity:0; transition:opacity 0.2s; }
+.cond-row:hover .jump-link { opacity:1; }
+.label-row { font-size:0.58rem; color:var(--muted); opacity:0.5; margin:0.3rem 0 0; padding-top:0.2rem; border-top:1px solid var(--rule); }
+.no-data { color:var(--muted); opacity:0.4; font-size:0.65rem; padding:0.2rem 0.3rem; }
+footer { text-align:center; margin-top:2rem; font-size:0.6rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+<a class="back-link" href="index.html">← 返回主页</a>
+<h1>线索管理</h1>
+<div class="subtitle">所有 {c:线索} 与 [d:条件块] 一览 · 点击条件块跳转</div>
+<div id="content">载入中…</div>
+<footer>归墟七章 · 线索管理</footer>
+</div>
+
+<script>
+function secTitleId(t) { return 'sec-' + t.replace(/[^a-zA-Z\u4e00-\u9fff]/g,'_'); }
+var vols = ['vol-1','vol-2','vol-3','vol-4','vol-5','vol-6','vol-7','vol-8','vol-9','vol-10'];
+var titles = {
+  'vol-1':'暗流涌动的归途','vol-2':'暴雪将封的黄昏','vol-3':'角木悬虚的黑蛟',
+  'vol-4':'亢金沉星的残龙','vol-5':'氐土雪隐的黯貉','vol-6':'房日断魂的狡兔',
+  'vol-7':'围炉话鬼的残局','vol-8':'心月惑言的妖狐','vol-9':'尾火焚碑的赤虎',
+  'vol-10':'箕水覆舟的凶豹'
+};
+
+var html = '';
+var loaded = 0;
+
+vols.forEach(function(vid) {
+  fetch('/api/content/' + vid).then(function(r) { return r.json(); }).then(function(data) {
+    if (data.error) return;
+    var secs = '';
+    data.sections.forEach(function(sec) {
+      // Parse clues and conds from blocks
+      var clues = [];
+      var conds = [];
+      sec.blocks.forEach(function(b) {
+        if (!b.html) return;
+        // Extract clue data-cid
+        var m1 = b.html.match(/data-cid="([^"]+)"/g);
+        if (m1) m1.forEach(function(m) {
+          var cid = m.match(/"([^"]+)"/)[1];
+          if (clues.indexOf(cid) === -1) clues.push(cid);
+        });
+        // Extract cond data-req and content
+        var m2 = b.html.match(/<div class="cond" data-req="([^"]+)"[^>]*>(.*?)<\/div>/g);
+        if (m2) m2.forEach(function(m) {
+          var req = m.match(/data-req="([^"]+)"/)[1];
+          var inner = m.match(/<div[^>]*>(.*?)<\/div>/);
+          var preview = inner ? inner[1].replace(/<[^>]+>/g,'').trim().slice(0,80) : '';
+          conds.push({req:req, preview:preview});
+        });
+      });
+      if (clues.length === 0 && conds.length === 0) return;
+
+      secs += '<div class="sec-card"><div class="sec-title">' + sec.title + '<span class="sec-time">' + sec.time + '</span></div>';
+      if (clues.length) {
+        secs += '<div class="label-row">线索</div>';
+        clues.forEach(function(c) {
+          secs += '<div class="clue-row"><span class="clue-dot">◆</span><span class="clue-name">' + c + '</span><a class="jump-link" href="index.html#vol-' + vid + '__cid-' + encodeURIComponent(c) + '">跳转</a></div>';
+        });
+      }
+      if (conds.length) {
+        secs += '<div class="label-row">条件块</div>';
+        conds.forEach(function(c) {
+          secs += '<div class="cond-row"><span class="cond-req">[' + c.req + ']</span><span class="cond-preview">' + c.preview + '</span><a class="jump-link" href="index.html#vol-' + vid + '__' + secTitleId(sec.title) + '">跳转</a></div>';
+        });
+      }
+      secs += '</div>';
+    });
+
+    html += '<div class="vol-section"><div class="vol-header" onclick="var b=this.nextElementSibling;b.classList.toggle(\'show\');this.querySelector(\'.vol-arrow\').classList.toggle(\'open\')"><span class="vol-name">卷之' + (parseInt(vid.split('-')[1])) + ' · ' + (titles[vid]||'') + '</span><span class="vol-arrow">▶</span></div><div class="vol-body">' + secs + '</div></div>';
+    loaded++;
+    if (loaded === 10) document.getElementById('content').innerHTML = html;
+  }).catch(function() { loaded++; });
+});
+</script>
+</body>
+</html>

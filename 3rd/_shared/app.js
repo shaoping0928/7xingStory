@@ -1071,6 +1071,9 @@
               label: data.label, content: data.content,
               noteIndex: parseInt(data.noteIndex || '0'), deep: data.deep === 'true' || data.deep === true
             }).then(() => location.reload());
+          }, null, {
+            clueList: getSectionClues(sid),
+            sectionId: sid
           });
         };
         note.appendChild(btn);
@@ -1136,6 +1139,17 @@
       }
     };
 
+    /* Get all clues in a section */
+    function getSectionClues(sid) {
+      var section = document.querySelector('.section[data-section-id="' + sid + '"]');
+      if (!section) return [];
+      var clues = [];
+      section.querySelectorAll('.clue').forEach(function(c) {
+        clues.push({ text: c.textContent.trim(), id: c.dataset.clueId || '' });
+      });
+      return clues;
+    }
+
     /* Re-add buttons after content loads */
     const origRenderVolume = renderVolume;
     // Use MutationObserver instead of patching
@@ -1163,7 +1177,7 @@
     }
 
     /* Editor modal */
-    function showEditor(title, fields, onSave, onRemove) {
+    function showEditor(title, fields, onSave, onRemove, extras) {
       // Remove existing
       document.querySelectorAll('.debug-editor-overlay').forEach(e => e.remove());
       
@@ -1183,6 +1197,15 @@
         }
         html += '</label>';
       });
+      
+      if (extras && extras.clueList && extras.clueList.length > 0) {
+        html += '<div class="debug-clue-list"><span style="font-size:0.65rem;color:var(--muted);display:block;margin-bottom:0.3rem">本章节线索（点击 ✕ 移除）</span>';
+        extras.clueList.forEach(function(c) {
+          html += '<div class="debug-clue-chip-removable"><span>' + (c.text || '线索').slice(0, 24) + '</span><button class="debug-clue-remove-chip" data-clue-id="' + (c.id || '') + '" data-clue-text="' + (c.text || '') + '">✕</button></div>';
+        });
+        html += '</div>';
+      }
+      
       html += '<div class="debug-editor-actions">';
       if (onRemove) html += '<button class="debug-editor-remove">移除线索</button>';
       html += '<button class="debug-editor-save">保存</button><button class="debug-editor-cancel">取消</button>';
@@ -1205,6 +1228,19 @@
         onSave(data);
       };
       overlay.querySelector('.debug-editor-cancel').onclick = function() { overlay.remove(); };
+      overlay.querySelectorAll('.debug-clue-remove-chip').forEach(function(btn) {
+        btn.onclick = function(e) {
+          e.stopPropagation();
+          if (confirm('移除线索 "' + (this.dataset.clueText || '').slice(0, 20) + '"？文本保留')) {
+            postAPI('/remove-clue', {
+              vol: getCurrentVolId(),
+              sectionId: (extras && extras.sectionId) || '',
+              clueId: this.dataset.clueId,
+              innerText: this.dataset.clueText
+            }).then(function() { location.reload(); });
+          }
+        };
+      });
       var removeBtn = overlay.querySelector('.debug-editor-remove');
       if (removeBtn && onRemove) {
         removeBtn.onclick = function() { overlay.remove(); onRemove(); };

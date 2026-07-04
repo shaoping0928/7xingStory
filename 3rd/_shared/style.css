@@ -460,6 +460,12 @@ body {
 .debug-editor-cancel { background: none; border: 1px solid var(--rule); color: var(--muted); }
 .debug-editor-remove { background: none; border: 1px solid var(--accent2); color: var(--accent2); margin-right: auto; }
 
+.debug-clue-list { margin-bottom: 1rem; padding: 0.4rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.debug-clue-chip-removable { display: flex; align-items: center; justify-content: space-between; padding: 0.2rem 0; font-size: 0.68rem; color: var(--accent); }
+.debug-clue-chip-removable span { flex: 1; }
+.debug-clue-remove-chip { background: none; border: 1px solid var(--accent2); color: var(--accent2); cursor: pointer; font-size: 0.6rem; padding: 0.1rem 0.35rem; border-radius: 50%; transition: all 0.2s; }
+.debug-clue-remove-chip:hover { background: var(--accent2); color: var(--bg); }
+
 /* === LOADING === */
 .loading {
   text-align: center; padding: 3rem; color: var(--muted);

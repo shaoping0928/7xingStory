@@ -356,11 +356,10 @@ class EditorHandler(http.server.SimpleHTTPRequestHandler):
         
         if path == '/api/remove-clue':
             vol_id = data.get('vol')
-            sid = data.get('sectionId')
             clue_id = data.get('clueId')
             inner_text = data.get('innerText', '')
-            if not all([vol_id, sid, clue_id]):
-                return {'error': 'Missing fields'}
+            if not vol_id or not clue_id:
+                return {'error': 'Missing vol or clueId'}
             p = CONTENT_DIR / vol_id / 'content.html'
             html = p.read_text(encoding='utf-8')
             # Find the clue span by data-clue-id and unwrap it
@@ -369,8 +368,8 @@ class EditorHandler(http.server.SimpleHTTPRequestHandler):
                 re.DOTALL
             )
             m = pattern.search(html)
-            if not m:
-                # Try without data-clue-id
+            if not m and inner_text:
+                # Try by text content
                 pattern2 = re.compile(
                     r'<span[^>]*class="[^"]*clue[^"]*"[^>]*>' + re.escape(inner_text) + r'</span>'
                 )
@@ -379,7 +378,7 @@ class EditorHandler(http.server.SimpleHTTPRequestHandler):
                 new_html = html[:m.start()] + (inner_text or m.group(1)) + html[m.end():]
                 p.write_text(new_html, encoding='utf-8')
                 regenerate_data(vol_id)
-                return {'ok': True, 'removed': True}
+                return {'ok': True}
             return {'error': 'Clue span not found'}
         
         if path == '/api/regenerate-all':
